@@ -5,7 +5,6 @@
   "display": "standalone",
   "background_color": "#10141d",
   "theme_color": "#10141d",
-  "description": "Personal food, training and recovery journal.",
   "icons": [
     {
       "src": "icon-192.png",
