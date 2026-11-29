@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10141d">
+<meta name="description" content="FuelTrack AI — a personal food, training and recovery journal.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>FuelTrack AI</title>
+<style>
+:root{color-scheme:dark;--bg:#10141d;--panel:#192332;--panel2:#202d40;--text:#f5f7fb;--muted:#a8b4c7;--line:#344154;--blue:#83aaff;--green:#62d6a1;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{padding:24px 18px 14px;display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:auto}h1{font-size:27px;margin:0;letter-spacing:-.7px}.sub{color:var(--muted);font-size:11px;letter-spacing:1.1px;margin-top:5px}.mark{background:#243d39;color:var(--green);border-radius:14px;padding:12px;font-size:23px}
+main{max-width:760px;margin:auto;padding:0 14px 30px}.hero{background:linear-gradient(135deg,#1d2d42,#192b2c);border:1px solid #304255;padding:18px;border-radius:20px;margin-bottom:15px}.hero small{color:#b8c8dc;letter-spacing:.8px}.hero h2{margin:7px 0;font-size:23px}.hero p{color:#c1ccda;margin:0;font-size:14px;line-height:1.5}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px 3px;border-radius:12px;font-size:12px}.tab.active{background:#30466a;border-color:#6289ca;color:white}
+.panel{background:var(--panel);border:1px solid #29384b;border-radius:17px;padding:15px;margin:12px 0}.panel h2{font-size:19px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.field{margin:11px 0}label{display:block;color:#c7d2e1;font-size:13px;margin:0 0 6px}input,textarea,select{width:100%;background:#111a27;color:var(--text);border:1px solid #3a4a60;border-radius:11px;padding:12px;font:inherit;font-size:15px}textarea{min-height:92px;resize:vertical}button,.button{background:#547fc5;color:white;border:0;border-radius:11px;padding:12px 14px;font:600 14px inherit;cursor:pointer}button.secondary{background:#2a394d;color:#dce6f5}button.danger{background:#553039;color:#ffd9df}.full{width:100%}.entry{border-top:1px solid var(--line);padding:12px 0}.entry:first-child{border-top:0}.entry strong{display:block;margin-bottom:4px}.tag{display:inline-block;background:#263c36;color:#8de0b9;border-radius:20px;padding:4px 8px;font-size:11px;margin:3px 3px 3px 0}.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.row button{padding:8px 10px}.hidden{display:none!important}.notice{font-size:12px;color:#b7c4d6;background:#202d40;padding:11px;border-radius:10px;line-height:1.5}.foot{color:#8492a6;text-align:center;font-size:11px;padding:18px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+</style>
+</head>
+<body>
+<header><div><h1>FuelTrack AI</h1><div class="sub">FOOD · TRAINING · RECOVERY</div></div><div class="mark">✦</div></header>
+<main>
+<section class="hero"><small>YOUR PERSONAL TRAINING JOURNAL</small><h2>Fuel. Train. Recover.</h2><p>Record what you eat, what training you do, and how you feel. Build helpful habits without calorie targets or restrictive goals.</p></section>
+<nav>
+<button class="tab active" data-tab="training">🏋️ Training</button>
+<button class="tab" data-tab="food">🥑 Food</button>
+<button class="tab" data-tab="recovery">💚 Recovery</button>
+<button class="tab" data-tab="assistant">✦ AI helper</button>
+</nav>
+
+<section id="training" class="view">
+<div class="panel"><h2>Training diary</h2><p class="muted">Write naturally — Muay Thai, gym, running, sport, home workouts, walks or rest days. Add as much or as little detail as you like.</p>
+<div class="field"><label for="workout">What did you do?</label><textarea id="workout" placeholder="Example: 45 minutes of Muay Thai pads, then 15 minutes of skipping. Felt pretty challenging."></textarea></div>
+<div class="field"><label for="duration">Approximate duration (optional)</label><input id="duration" placeholder="e.g. 60 minutes"></div>
+<div class="field"><label for="feeling">How did it feel? (optional)</label><select id="feeling"><option value="">Choose one</option><option>Easy</option><option>Moderate</option><option>Challenging</option><option>Very tiring</option><option>Rest / recovery day</option></select></div>
+<button class="full" id="saveWorkout">Save training entry</button></div>
+<div class="panel"><h2>Training history</h2><div id="workoutList" class="muted">Your entries will appear here.</div></div>
+</section>
+
+<section id="food" class="view hidden">
+<div class="panel"><h2>Saved foods</h2><p class="muted">Save foods once so you can refer to them again.</p>
+<div class="field"><label>Food name</label><input id="foodName" placeholder="e.g. Greek yoghurt"></div>
+<div class="field"><label>Serving / nutrition notes (optional)</label><input id="foodNotes" placeholder="e.g. plain yoghurt, 1 small bowl"></div>
+<button class="full" id="saveFood">Save food</button><div id="foodList"></div></div>
+<div class="panel"><h2>Favourite meals</h2><div class="field"><label>Meal name and ingredients</label><textarea id="mealName" placeholder="e.g. Chicken, rice and vegetables"></textarea></div><button class="full" id="saveMeal">Save meal</button><div id="mealList"></div></div>
+<div class="notice">Nutrition information can help you understand how protein, carbohydrates, fats, vitamins and minerals support growth, energy and recovery. No calorie targets are included.</div>
+</section>
+
+<section id="recovery" class="view hidden">
+<div class="panel"><h2>Recovery journal</h2>
+<div class="field"><label>How is your energy today?</label><select id="energy"><option>Great</option><option selected>Good</option><option>Okay</option><option>Tired</option></select></div>
+<div class="field"><label>Sleep / soreness / mood / anything else (optional)</label><textarea id="recoveryNotes" placeholder="How have you been sleeping? How are you feeling after training?"></textarea></div>
+<button class="full" id="saveRecovery">Save recovery entry</button></div>
+<div class="panel"><h2>Previous entries</h2><div id="recoveryList" class="muted">Your entries will appear here.</div></div>
+</section>
+
+<section id="assistant" class="view hidden">
+<div class="panel"><h2>AI training & food helper</h2><p class="muted">Use this helper to prepare a clear description for ChatGPT to analyse. It can suggest the likely training type, fitness areas involved, intensity clues and general recovery considerations — estimates will be labelled as estimates.</p>
+<div class="field"><label>What would you like help understanding?</label><textarea id="question" placeholder="Paste a training entry or describe a meal..."></textarea></div>
+<button class="full" id="askAI">Prepare my question for ChatGPT</button>
+<p class="notice">This standalone app does not contain a built-in AI connection. The button opens a prepared prompt in ChatGPT; AI analysis requires an internet connection and ChatGPT.</p></div>
+<div class="panel"><h2>Data & privacy</h2><p class="muted">Your entries are stored on this device in this browser. Export a backup regularly, especially before clearing browser data.</p><div class="actions"><button id="exportData">Export backup</button><button class="secondary" id="importButton">Import backup</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></div>
+</section>
+<div class="foot">FuelTrack AI · A supportive journal, not medical advice.</div>
+</main>
+<script>
+const KEY='fueltrack-ai-v1';
+let db={workouts:[],foods:[],meals:[],recovery:[]};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)db={...db,...saved}}catch(e){}
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function date(){return new Date().toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}
+function list(id,items,renderItem,kind){const el=$(id);if(!items.length){el.innerHTML='<p class="muted">Nothing saved yet.</p>';return}el.innerHTML=items.map((x,i)=>`<div class="entry">${renderItem(x)}<div class="row"><span class="muted">${esc(x.date||'')}</span><button class="danger" data-delete="${kind}" data-index="${i}">Delete</button></div></div>`).join('')}
+function render(){
+list('workoutList',db.workouts,x=>`<strong>${esc(x.text)}</strong><span class="tag">${esc(x.feeling||'Not specified')}</span>${x.duration?`<span class="tag">${esc(x.duration)}</span>`:''}`, 'workouts');
+list('foodList',db.foods,x=>`<strong>${esc(x.name)}</strong><span class="muted">${esc(x.notes||'')}</span>`,'foods');
+list('mealList',db.meals,x=>`<strong>${esc(x.name)}</strong>`,'meals');
+list('recoveryList',db.recovery,x=>`<strong>Energy: ${esc(x.energy)}</strong><span class="muted">${esc(x.notes||'No notes')}</span>`,'recovery');
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))}));
+$('saveWorkout').onclick=()=>{let text=$('workout').value.trim();if(!text)return alert('Add a short description of your training first.');db.workouts.unshift({text,duration:$('duration').value.trim(),feeling:$('feeling').value,date:date()});$('workout').value='';$('duration').value='';$('feeling').value='';persist()};
+$('saveFood').onclick=()=>{let name=$('foodName').value.trim();if(!name)return alert('Enter a food name.');db.foods.unshift({name,notes:$('foodNotes').value.trim(),date:date()});$('foodName').value='';$('foodNotes').value='';persist()};
+$('saveMeal').onclick=()=>{let name=$('mealName').value.trim();if(!name)return alert('Enter a meal.');db.meals.unshift({name,date:date()});$('mealName').value='';persist()};
+$('saveRecovery').onclick=()=>{db.recovery.unshift({energy:$('energy').value,notes:$('recoveryNotes').value.trim(),date:date()});$('recoveryNotes').value='';persist()};
+document.addEventListener('click',e=>{let b=e.target.closest('[data-delete]');if(!b)return;let k=b.dataset.delete,i=Number(b.dataset.index);if(confirm('Delete this entry?')){db[k].splice(i,1);persist()}});
+$('askAI').onclick=()=>{let q=$('question').value.trim();if(!q)return alert('Write a training session or meal first.');let prompt='Please help me understand this entry for a teenage athlete. Identify likely training type or nutrients, relevant fitness areas, possible intensity clues and general recovery considerations. Clearly label assumptions, do not prescribe calorie limits, weight-loss goals or excessive training. Entry: '+q;window.open('https://chatgpt.com/?q='+encodeURIComponent(prompt),'_blank')};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fueltrack-ai-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importButton').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!d||!Array.isArray(d.workouts)||!Array.isArray(d.foods)||!Array.isArray(d.meals)||!Array.isArray(d.recovery))throw Error();db=d;persist();alert('Backup imported.')}catch(err){alert('That backup file could not be read.')}};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
